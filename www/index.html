@@ -659,6 +659,14 @@ load();
   // start music softly on first interaction (browser autoplay rules), unless user turned it off
   let musicStarted = false;
   document.addEventListener("pointerdown", () => { if (!musicStarted) { musicStarted = true; setMusic(true); } }, { once:false });
+  let musicWasOn = false;
+  function stopMusicOnExit(){ if (musicOn) { musicWasOn = true; setMusic(false); } try { AC?.suspend(); } catch {} }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopMusicOnExit();
+    else if (musicWasOn) { musicWasOn = false; setMusic(true); }
+  });
+  window.addEventListener("pagehide", stopMusicOnExit);
+  window.addEventListener("beforeunload", stopMusicOnExit);
   // combo meter + sparks on tap
   let combo = 0, comboTimer = null;
   const zone = document.getElementById("tapZone"), comboEl = document.getElementById("combo");
