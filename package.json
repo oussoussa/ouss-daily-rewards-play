@@ -1,0 +1,1 @@
+{"dependencies":{"@capacitor-community/admob":"^6.2.0","@capacitor/android":"^6.2.0","@capacitor/core":"^6.2.0"},"description":"مهام يومية ومكافآت — Google Play edition","devDependencies":{"@capacitor/cli":"^6.2.0"},"name":"ouss-daily-rewards-play","scripts":{"open":"npx cap open android","sync":"npx cap sync android"},"version":"1.0.0"}
