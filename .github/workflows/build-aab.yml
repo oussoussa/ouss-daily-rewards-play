@@ -23,6 +23,14 @@ jobs:
         with:
           name: ouss-daily-rewards-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK to GitHub Release (direct download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-apk
+          name: نسخة تجريبية للهاتف
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # Release AAB needs a signing keystore stored as GitHub secrets
       # (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD).
       # Add those secrets, then uncomment the release steps in README-ar.md.
